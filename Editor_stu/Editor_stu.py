@@ -20,6 +20,7 @@ class MainWindow:
         self.load_ui()
         self.bind_signals()
 
+
     def load_ui(self):
         # 此函数用于加载UI界面，仅保留少数控件以作示范，需在.ui文件中补充全部所需控件，自行学习完成
         loader = QUiLoader()
@@ -217,7 +218,7 @@ class MainWindow:
             hwsrc=srcMAC,
             hwdst="00:00:00:00:00:00"
         )
-        #ARP请求
+        #ARP请求,广播发送
         if op_type == 0:
 
             packet=Ether(dst="ff:ff:ff:ff:ff:ff")/arp
@@ -356,7 +357,7 @@ class MainWindow:
         if payload:
             packet=IP(dst=dstIP,src=srcIP)/TCP(sport=srcPort,dport=dstPort)/payload
         else:
-            packet=IP(dst=dstIP,src=srcIP)/TCP(sport=srcPort)
+            packet=IP(dst=dstIP,src=srcIP)/TCP(sport=srcPort,dport=dstPort)
 
            # packet=IP(bytes(packet))
         print("数据包详情")
